@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omvera Development | Software for the Trades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1A1A18;
+      --paper: #F7F6F3;
+      --accent: #E77D22;
+      --accent-dark: #C4611A;
+      --mid: #6B6B66;
+      --rule: #E2E1DC;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 6vw, 5rem);
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 246, 243, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      height: 64px;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 6vw, 5rem);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--mid);
+      text-decoration: none;
+      margin-left: 2rem;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 64px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(231,125,34,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 70%, rgba(26,26,24,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem clamp(1.5rem, 6vw, 5rem) 4rem;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(231,125,34,0.4);
+      padding: 0.3em 0.8em;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      max-width: 860px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-body {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--mid);
+      max-width: 520px;
+      margin-top: 1.5rem;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.75rem 1.75rem;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.75rem 1.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      letter-spacing: 0.02em;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-transform: uppercase;
+      line-height: 1.05;
+      max-width: 600px;
+      margin-bottom: 1rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--mid);
+      max-width: 500px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    /* ── PRODUCTS ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: box-shadow 0.25s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 8px 32px rgba(26,26,24,0.1);
+      transform: translateY(-3px);
+    }
+
+    .product-card:hover::after { opacity: 1; }
+
+    .product-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(231,125,34,0.1);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .product-icon svg { width: 20px; height: 20px; stroke: var(--accent); }
+
+    .product-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    .product-status {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2em 0.6em;
+      border-radius: 2px;
+    }
+
+    .status-live      { background: rgba(54,124,43,0.1);   color: #367C2B; }
+    .status-available { background: rgba(231,125,34,0.12); color: var(--accent-dark); }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 5rem 0;
+    }
+
+    .about .section-label { color: var(--accent); }
+    .about .section-title { color: var(--paper); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-body {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(247,246,243,0.65);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(247,246,243,0.5);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .about-right {
+      border-left: 1px solid rgba(247,246,243,0.1);
+      padding-left: 3rem;
+    }
+
+    .feature-list { list-style: none; }
+
+    .feature-list li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(247,246,243,0.07);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(247,246,243,0.7);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .feature-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 5rem 0;
+      text-align: center;
+    }
+
+    .contact .section-label { display: inline-block; }
+    .contact .section-title { margin: 0 auto 1rem; }
+    .contact .section-body  { margin: 0 auto 2.5rem; }
+
+    .contact-link {
+      display: inline-block;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(231,125,34,0.3);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-link:hover { border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem clamp(1.5rem, 6vw, 5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--mid);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .about-right {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(247,246,243,0.1);
+        padding-top: 2rem;
+      }
+      .about-stats { gap: 1.75rem; }
+      nav { display: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">Omvera<span>.</span>Dev</a>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Texas-Based Software Studio</span>
+      <h1>Built for the<em>Trades.</em></h1>
+      <p class="hero-body">
+        Omvera Development builds practical, no-nonsense software for contractors, sales teams, and field operators — designed by people who've done the work.
+      </p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-primary">Our Products</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-label">What We Build</div>
+      <h2 class="section-title">Software That Works in the Field</h2>
+      <p class="section-body">Purpose-built tools for construction and equipment sales — not adapted from generic templates.</p>
+
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3>Gabion</h3>
+          <p>Multi-trade estimating and job management SaaS for contractors. Covers CRM, estimating, job cost tracking, scheduling, and payments — built for concrete, fencing, roofing, and more.</p>
+          <span class="product-status status-live">Live</span>
+        </div>
+
+        <div class="product-card">
+          <div class="product-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <h3>Custom Development</h3>
+          <p>Tailored software solutions for trade businesses and field sales operations. If your team has a workflow problem, we build tools that solve it — practical, fast, and without the enterprise price tag.</p>
+          <span class="product-status status-available">Available</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div>
+          <div class="section-label">About Omvera Dev</div>
+          <h2 class="section-title">Built From the Ground Up</h2>
+          <p class="about-body">
+            Omvera Development LLC is a Texas-based software studio focused on the construction and equipment industries. We build tools informed by years of hands-on trade experience — not just software theory.
+          </p>
+          <p class="about-body">
+            Our products are lean, fast, and built on modern cloud infrastructure. Every feature earns its place by solving a real problem for real operators.
+          </p>
+          <div class="about-stats">
+            <div>
+              <span class="stat-num">2+</span>
+              <span class="stat-label">Active Products</span>
+            </div>
+            <div>
+              <span class="stat-num">TX</span>
+              <span class="stat-label">Based</span>
+            </div>
+            <div>
+              <span class="stat-num">10+</span>
+              <span class="stat-label">Yrs. Trade XP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <ul class="feature-list">
+            <li>React + Vite frontend for fast, modern UIs</li>
+            <li>Supabase PostgreSQL for scalable data</li>
+            <li>Vercel cloud deployment and edge delivery</li>
+            <li>Stripe Connect payment processing</li>
+            <li>AI-assisted features (Claude Vision, GPT)</li>
+            <li>Mobile-ready, field-first design</li>
+            <li>Built for contractors, by a contractor</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's Build Something</h2>
+      <p class="section-body">Have a project in mind or want to learn more about our products? We'd love to hear from you.</p>
+      <a href="mailto:hello@omveradev.com" class="contact-link">hello@omveradev.com</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Omvera<span>.</span>Dev LLC</div>
+      <p>Robertson County, Texas &nbsp;·&nbsp; omveradev.com</p>
+      <p>&copy; 2025 Omvera Development LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
